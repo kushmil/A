@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AnshuRajhans 🫟</title>
+    
+    <!-- Dynamic Manifest Link -->
+    <link id="manifest-link" rel="manifest">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kavoon&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet">
+
+    <!-- IziToast CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/izitoast/1.4.0/css/iziToast.min.css">
+    
+    <style>
+        /* CSS Variables & Theme */
+        :root {
+            --bg-color: #ffffff;
+            --text-main: #1d1d1f;
+            --text-sec: #86868b;
+            --header-bg: rgba(255, 255, 255, 0.85);
+            --header-border: rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            --card-radius: 24px;
+            
+            /* Light Mode Bento Card Colors (Soft Pastels) */
+            --c-blue: #E8F0FE;
+            --c-mint: #E6F4EA;
+            --c-orange: #FEF7E0;
+            --c-lavender: #F3E8FF;
+            --c-peach: #FCE8E6;
+            --c-yellow: #FFF8E1;
+            --c-cyan: #E0F7FA;
+            --c-red: #FDEDED;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #000000; /* Pure AMOLED Black */
+            --text-main: #f5f5f7;
+            --text-sec: #a1a1a6;
+            --header-bg: rgba(0, 0, 0, 0.85);
+            --header-border: rgba(255, 255, 255, 0.05);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            
+            /* Dark Mode Bento Card Colors (Dark Pastels) */
+            --c-blue: #081324;
+            --c-mint: #06170d;
+            --c-orange: #1a1202;
+            --c-lavender: #130722;
+            --c-peach: #1f0b08;
+            --c-yellow: #1c1501;
+            --c-cyan: #04161a;
+            --c-red: #1c0606;
+        }
+
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-family: inherit;
+            color: inherit;
+        }
+
+        .kavoon {
+            font-family: 'Kavoon', cursive;
+        }
+
+        /* Splash Screen */
+        #splash-screen {
+            position: fixed;
+            inset: 0;
+            background-color: var(--bg-color);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        #splash-text {
+            font-size: 3rem;
+            color: var(--text-main);
+            opacity: 0;
+            transform: translateY(20px) scale(0.9);
+            animation: splashAnim 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        @keyframes splashAnim {
+            0% { opacity: 0; transform: translateY(20px) scale(0.9); filter: blur(10px); }
+            50% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+            100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background-color: var(--header-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--header-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 100;
+        }
+
+        .header-title {
+            font-size: 1.4rem;
+            font-weight: normal;
+        }
+
+        .icon-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+
+        .icon-btn:active {
+            background-color: rgba(128, 128, 128, 0.2);
+        }
+
+        /* Main Content */
+        main {
+            padding: 80px 20px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Banner */
+        .banner {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border-radius: var(--card-radius);
+            overflow: hidden;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+            background-color: var(--c-blue);
+        }
+
+        .banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Bento Grid */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        @media (min-width: 768px) {
+            .bento-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .bento-card {
+            border-radius: var(--card-radius);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease;
+            cursor: pointer;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bento-card:active {
+            transform: scale(0.96);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            color: var(--text-sec);
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Card Specific Colors */
+        .card-projects { background-color: var(--c-blue); grid-column: span 2; }
+        .card-edu { background-color: var(--c-mint); grid-row: span 2; }
+        .card-contact { background-color: var(--c-orange); }
+        .card-settings { background-color: var(--c-lavender); }
+        .card-privacy { background-color: var(--c-peach); }
+        .card-terms { background-color: var(--c-yellow); }
+        .card-chatbot { background-color: var(--c-cyan); grid-column: span 2; }
+        .card-404 { background-color: var(--c-red); }
+
+        /* Dynamic Page / SPA System */
+        #page-container {
+            position: fixed;
+            inset: 0;
+            background-color: var(--bg-color);
+            z-index: 200;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        #page-container.active {
+            transform: translateX(0);
+        }
+
+        .page-header {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            border-bottom: 1px solid var(--header-border);
+            background-color: var(--header-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            flex-shrink: 0;
+        }
+
+        .page-header h2 {
+            font-size: 1.2rem;
+            margin-left: 16px;
+            font-weight: 600;
+        }
+
+        .page-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Typography & Layouts for Inner Pages */
+        .page-title { font-size: 2rem; margin-bottom: 16px; font-weight: 700; }
+        .page-text { font-size: 1rem; color: var(--text-sec); line-height: 1.6; margin-bottom: 24px; }
+        
+        .list-card {
+            background-color: var(--header-bg);
+            border: 1px solid var(--header-border);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .list-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+
+        .primary-btn {
+            background-color: var(--text-main);
+            color: var(--bg-color);
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: transform 0.2s;
+            margin-top: 10px;
+            display: inline-block;
+        }
+        .primary-btn:active { transform: scale(0.95); }
+
+        /* Chatbot UI */
+        .chat-container { display: flex; flex-direction: column; height: 100%; }
+        .chat-messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-bottom: 20px; }
+        .chat-bubble { max-width: 80%; padding: 12px 16px; border-radius: 20px; font-size: 0.95rem; line-height: 1.4; }
+        .chat-bot { background-color: var(--c-cyan); color: var(--text-main); align-self: flex-start; border-bottom-left-radius: 4px; }
+        .chat-user { background-color: var(--text-main); color: var(--bg-color); align-self: flex-end; border-bottom-right-radius: 4px; }
+        .chat-input-area { display: flex; gap: 12px; padding-top: 16px; border-top: 1px solid var(--header-border); margin-top: auto;}
+        .chat-input-area input { flex: 1; padding: 12px 20px; border-radius: 30px; border: 1px solid var(--header-border); background-color: var(--bg-color); color: var(--text-main); font-family: inherit; font-size: 1rem; outline: none; }
+
+        /* Hamburger Drawer */
+        #drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s ease;
+        }
+        #drawer {
+            position: fixed;
+            top: 0; left: 0; bottom: 0;
+            width: 280px;
+            background-color: var(--bg-color);
+            z-index: 1001;
+            transform: translateX(-100%);
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        #drawer.active { transform: translateX(0); }
+        #drawer-overlay.active { opacity: 1; visibility: visible; }
+        .drawer-item {
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid var(--header-border);
+        }
+
+        /* 404 Center */
+        .center-msg {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 60vh;
+            text-align: center;
+        }
+        .center-msg h1 { font-size: 6rem; line-height: 1; color: var(--c-red); margin-bottom: 10px; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+        <h1 id="splash-text" class="kavoon">AnshuRajhans 🫟</h1>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <button class="icon-btn" onclick="toggleDrawer()">
+            <span class="material-symbols-rounded">menu</span>
+        </button>
+        <div class="header-title kavoon">AnshuRajhans 🫟</div>
+        <button class="icon-btn" onclick="toggleTheme()">
+            <span class="material-symbols-rounded" id="theme-icon">dark_mode</span>
+        </button>
+    </header>
+
+    <!-- Hamburger Drawer -->
+    <div id="drawer-overlay" onclick="toggleDrawer()"></div>
+    <div id="drawer">
+        <div class="kavoon" style="font-size: 1.5rem; margin-bottom: 20px;">AnshuRajhans</div>
+        <button class="drawer-item" onclick="navigate('home')"><span class="material-symbols-rounded">home</span> Home</button>
+        <button class="drawer-item" onclick="navigate('projects')"><span class="material-symbols-rounded">work</span> Projects</button>
+        <button class="drawer-item" onclick="navigate('education')"><span class="material-symbols-rounded">school</span> Education</button>
+        <button class="drawer-item" onclick="navigate('contact')"><span class="material-symbols-rounded">mail</span> Contact</button>
+        <button class="drawer-item" onclick="navigate('chatbot')"><span class="material-symbols-rounded">smart_toy</span> Chatbot</button>
+        <button class="drawer-item" onclick="navigate('settings')"><span class="material-symbols-rounded">settings</span> Settings</button>
+    </div>
+
+    <!-- Main Homepage Content -->
+    <main id="home-view">
+        <!-- Banner -->
+        <div class="banner">
+            <img src="banner.jpg" alt="Banner" onerror="handleImgError(this, 'var(--c-blue)')">
+        </div>
+
+        <!-- Bento Grid -->
+        <div class="bento-grid">
+            <button class="bento-card card-projects" onclick="navigate('projects')">
+                <span class="material-symbols-rounded card-icon">work</span>
+                <div class="card-title">Projects</div>
+                <div class="card-desc">Explore my recent work, case studies, and web applications.</div>
+            </button>
+            <button class="bento-card card-edu" onclick="navigate('education')">
+                <span class="material-symbols-rounded card-icon">school</span>
+                <div class="card-title">Education</div>
+                <div class="card-desc">Academic timeline, institutions, and qualifications achieved.</div>
+            </button>
+            <button class="bento-card card-contact" onclick="navigate('contact')">
+                <span class="material-symbols-rounded card-icon">mail</span>
+                <div class="card-title">Contact</div>
+                <div class="card-desc">Get in touch via email or social.</div>
+            </button>
+            <button class="bento-card card-chatbot" onclick="navigate('chatbot')">
+                <span class="material-symbols-rounded card-icon">smart_toy</span>
+                <div class="card-title">AI Chatbot</div>
+                <div class="card-desc">Ask questions about my portfolio interactively.</div>
+            </button>
+            <button class="bento-card card-settings" onclick="navigate('settings')">
+                <span class="material-symbols-rounded card-icon">settings</span>
+                <div class="card-title">Settings</div>
+                <div class="card-desc">App preferences.</div>
+            </button>
+            <button class="bento-card card-privacy" onclick="navigate('privacy')">
+                <span class="material-symbols-rounded card-icon">shield</span>
+                <div class="card-title">Privacy</div>
+                <div class="card-desc">Data policy.</div>
+            </button>
+            <button class="bento-card card-terms" onclick="navigate('terms')">
+                <span class="material-symbols-rounded card-icon">gavel</span>
+                <div class="card-title">Terms</div>
+                <div class="card-desc">Conditions of use.</div>
+            </button>
+            <button class="bento-card card-404" onclick="navigate('404')">
+                <span class="material-symbols-rounded card-icon">error</span>
+                <div class="card-title">404 Page</div>
+                <div class="card-desc">Test error handling.</div>
+            </button>
+        </div>
+    </main>
+
+    <!-- SPA Page Container -->
+    <div id="page-container">
+        <div class="page-header">
+            <button class="icon-btn" onclick="closePage()">
+                <span class="material-symbols-rounded">arrow_back</span>
+            </button>
+            <h2 id="page-header-title">Page</h2>
+        </div>
+        <div class="page-content" id="page-content">
+            <!-- Dynamic Content Injected Here -->
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/izitoast/1.4.0/js/iziToast.min.js"></script>
+
+    <script>
+        /* --- Initialization & Splash Screen --- */
+        document.addEventListener("DOMContentLoaded", () => {
+            try {
+                initTheme();
+                initPWA();
+                
+                // Hide splash screen after exactly 2 seconds
+                setTimeout(() => {
+                    hideSplash();
+                }, 2000);
+            } catch (e) {
+                console.warn("Initialization error, but hiding splash anyway.", e);
+                hideSplash(); // Hide immediately if something crashes
+            }
+
+            // Check offline status on load
+            if (!navigator.onLine) showOfflineToast();
+        });
+
+        // Safety timeout: hide splash after 3 seconds no matter what
+        setTimeout(hideSplash, 3000);
+
+        function hideSplash() {
+            const splash = document.getElementById('splash-screen');
+            if (splash) {
+                splash.style.opacity = '0';
+                splash.style.visibility = 'hidden';
+            }
+        }
+
+        /* --- Theme Management --- */
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.body.setAttribute('data-theme', savedTheme);
+            updateThemeIcon(savedTheme);
+        }
+
+        function toggleTheme() {
+            const current = document.body.getAttribute('data-theme');
+            const newTheme = current === 'dark' ? 'light' : 'dark';
+            document.body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        }
+
+        function updateThemeIcon(theme) {
+            document.getElementById('theme-icon').textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+        }
+
+        /* --- Drawer Menu --- */
+        function toggleDrawer() {
+            const drawer = document.getElementById('drawer');
+            const overlay = document.getElementById('drawer-overlay');
+            drawer.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        /* --- Image Fallback Logic --- */
+        function handleImgError(img, colorVar) {
+            img.onerror = null; // Prevent infinite loop
+            // Generate a simple colored SVG data URI to replace missing local image
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><rect width="100%" height="100%" fill="#e0e0e0"/><text x="50%" y="50%" fill="#888" font-family="sans-serif" font-size="14" text-anchor="middle" dominant-baseline="middle">Image Not Found</text></svg>`;
+            img.src = 'data:image/svg+xml;base64,' + btoa(svg);
+        }
+
+        /* --- Navigation & SPA Routing --- */
+        function navigate(pageId) {
+            if (pageId === 'home') {
+                closePage();
+                document.getElementById('drawer').classList.remove('active');
+                document.getElementById('drawer-overlay').classList.remove('active');
+                return;
+            }
+
+            const pageTitle = pageId.charAt(0).toUpperCase() + pageId.slice(1);
+            document.getElementById('page-header-title').textContent = pageTitle.replace('404', 'Error 404');
+            const contentDiv = document.getElementById('page-content');
+            
+            // Render specific page content
+            contentDiv.innerHTML = pageRenders[pageId] ? pageRenders[pageId]() : pageRenders['404']();
+            
+            document.getElementById('page-container').classList.add('active');
+            
+            // Close drawer if open
+            document.getElementById('drawer').classList.remove('active');
+            document.getElementById('drawer-overlay').classList.remove('active');
+            
+            // Handle Chatbot specific init
+            if (pageId === 'chatbot') initChatbot();
+        }
+
+        function closePage() {
+            document.getElementById('page-container').classList.remove('active');
+        }
+
+        /* --- Dynamic Page Renderers --- */
+        const pageRenders = {
+            projects: () => `
+                <h1 class="page-title">My Projects</h1>
+                <p class="page-text">A collection of my recent creative works and development projects. Crafted with minimalism in mind.</p>
+                
+                <div class="list-card">
+                    <img src="project1.jpg" alt="Project 1" onerror="handleImgError(this)">
+                    <div>
+                        <h3>Tesla Dashboard Clone</h3>
+                        <p class="card-desc" style="margin-top:4px;">A minimal UI web app replicating the Tesla car dashboard.</p>
+                        <button class="primary-btn" style="padding: 8px 16px; font-size: 0.8rem;" onclick="toast('Viewing Project 1')">View Details</button>
+                    </div>
+                </div>
+                
+                <div class="list-card">
+                    <img src="project2.jpg" alt="Project 2" onerror="handleImgError(this)">
+                    <div>
+                        <h3>Apple Style E-Commerce</h3>
+                        <p class="card-desc" style="margin-top:4px;">Premium clean e-commerce experience with smooth animations.</p>
+                        <button class="primary-btn" style="padding: 8px 16px; font-size: 0.8rem;" onclick="toast('Viewing Project 2')">View Details</button>
+                    </div>
+                </div>
+            `,
+            education: () => `
+                <h1 class="page-title">Education</h1>
+                <p class="page-text">My academic journey and qualifications.</p>
+                <div style="position: relative; padding-left: 20px; border-left: 2px solid var(--text-sec);">
+                    <div style="margin-bottom: 30px; position: relative;">
+                        <div style="position: absolute; left: -27px; top: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--text-main);"></div>
+                        <h3>University of Technology</h3>
+                        <p style="color: var(--text-sec); font-size: 0.9rem;">2018 - 2022</p>
+                        <p style="margin-top: 8px;">Bachelor of Computer Science. Graduated with Honors.</p>
+                    </div>
+                    <div style="position: relative;">
+                        <div style="position: absolute; left: -27px; top: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--text-main);"></div>
+                        <h3>High School Excellence</h3>
+                        <p style="color: var(--text-sec); font-size: 0.9rem;">2016 - 2018</p>
+                        <p style="margin-top: 8px;">Major in Mathematics and Physics.</p>
+                    </div>
+                </div>
+            `,
+            contact: () => `
+                <h1 class="page-title">Get In Touch</h1>
+                <p class="page-text">Feel free to reach out for collaborations or just a friendly chat.</p>
+                
+                <div style="background: var(--header-bg); padding: 24px; border-radius: var(--card-radius); box-shadow: var(--shadow);">
+                    <h3>Anshu Rajhans</h3>
+                    <p style="margin: 10px 0; color: var(--text-sec);">
+                        <span class="material-symbols-rounded" style="vertical-align: middle; font-size: 1.2rem;">mail</span> anshu.rajhans@example.com
+                    </p>
+                    <p style="margin: 10px 0; color: var(--text-sec);">
+                        <span class="material-symbols-rounded" style="vertical-align: middle; font-size: 1.2rem;">photo_camera</span> @anshurajhans
+                    </p>
+                    <button class="primary-btn" onclick="toast('Message sent successfully!')">Send Message</button>
+                </div>
+            `,
+            settings: () => `
+                <h1 class="page-title">Settings</h1>
+                <p class="page-text">Manage your app preferences and local data.</p>
+                
+                <div class="list-card" style="justify-content: space-between; cursor: pointer;" onclick="toggleTheme()">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <span class="material-symbols-rounded">palette</span>
+                        <h3 style="font-size:1.1rem;">Toggle Theme</h3>
+                    </div>
+                    <span class="material-symbols-rounded">chevron_right</span>
+                </div>
+                
+                <div class="list-card" style="justify-content: space-between; cursor: pointer;" onclick="clearCache()">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <span class="material-symbols-rounded">delete</span>
+                        <h3 style="font-size:1.1rem;">Clear Cache</h3>
+                    </div>
+                </div>
+
+                <div class="list-card" style="justify-content: space-between; cursor: pointer;" onclick="promptInstall()">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <span class="material-symbols-rounded">download</span>
+                        <h3 style="font-size:1.1rem;">Install App (PWA)</h3>
+                    </div>
+                </div>
+            `,
+            privacy: () => `
+                <h1 class="page-title">Privacy Policy</h1>
+                <p class="page-text">Your privacy is critically important to us.</p>
+                <h3>Data Collection</h3>
+                <p class="page-text">We only collect minimal data required for the app to function, such as theme preferences stored locally on your device.</p>
+                <h3>Cookies</h3>
+                <p class="page-text">This app utilizes localStorage instead of cookies for a faster, safer experience.</p>
+                <h3>Security</h3>
+                <p class="page-text">All static interactions are securely processed client-side. No data is sent to external servers without explicit action.</p>
+            `,
+            terms: () => `
+                <h1 class="page-title">Terms & Conditions</h1>
+                <p class="page-text">By using the AnshuRajhans app, you agree to these terms.</p>
+                <h3>Usage</h3>
+                <p class="page-text">This portfolio is provided "as is" for demonstration and professional viewing purposes.</p>
+                <h3>Intellectual Property</h3>
+                <p class="page-text">All content, designs, and structures are intellectual property of Anshu Rajhans unless stated otherwise.</p>
+            `,
+            chatbot: () => `
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="chat-bubble chat-bot">Hello! I am Anshu's virtual assistant. How can I help you today?</div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chat-input" placeholder="Type a message..." onkeypress="handleChatKey(event)">
+                        <button class="icon-btn" style="background:var(--text-main); color:var(--bg-color);" onclick="sendChatMessage()">
+                            <span class="material-symbols-rounded">send</span>
+                        </button>
+                    </div>
+                </div>
+            `,
+            '404': () => `
+                <div class="center-msg">
+                    <h1>404</h1>
+                    <h2 style="margin-bottom:20px;">Page Not Found.</h2>
+                    <button class="primary-btn" onclick="closePage()">Return Home</button>
+                </div>
+            `
+        };
+
+        /* --- IziToast Wrappers --- */
+        function toast(message) {
+            iziToast.show({
+                title: '',
+                message: message,
+                position: 'bottomCenter',
+                theme: document.body.getAttribute('data-theme') === 'dark' ? 'dark' : 'light',
+                color: document.body.getAttribute('data-theme') === 'dark' ? '#222' : '#fff',
+                timeout: 3000
+            });
+        }
+
+        /* --- SweetAlert Functions --- */
+        function clearCache() {
+            Swal.fire({
+                title: 'Clear Cache?',
+                text: "This will reset theme and stored preferences.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#1d1d1f',
+                cancelButtonColor: '#86868b',
+                confirmButtonText: 'Yes, clear it'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    localStorage.clear();
+                    Swal.fire('Cleared!', 'App cache has been cleared.', 'success').then(() => {
+                        location.reload();
+                    });
+                }
+            });
+        }
+
+        /* --- Chatbot Logic --- */
+        const botResponses = [
+            "That's interesting!",
+            "I'm a simple AI bot built into this single HTML file.",
+            "You can contact Anshu via the Contact page.",
+            "This portfolio is PWA ready and works offline!",
+            "Anshu specializes in clean, minimal UI development.",
+            "I don't have all the answers, but I try my best."
+        ];
+
+        function initChatbot() {
+            setTimeout(() => {
+                document.getElementById('chat-input').focus();
+            }, 500);
+        }
+
+        function handleChatKey(e) {
+            if (e.key === 'Enter') sendChatMessage();
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const msg = input.value.trim();
+            if(!msg) return;
+
+            appendChat(msg, 'user');
+            input.value = '';
+
+            // Bot thinking simulation
+            iziToast.info({
+                message: 'Bot is typing...',
+                position: 'topCenter',
+                timeout: 1000,
+                displayMode: 'replace'
+            });
+
+            setTimeout(() => {
+                const reply = botResponses[Math.floor(Math.random() * botResponses.length)];
+                appendChat(reply, 'bot');
+            }, 1200);
+        }
+
+        function appendChat(text, sender) {
+            const container = document.getElementById('chat-messages');
+            const bubble = document.createElement('div');
+            bubble.className = `chat-bubble chat-${sender}`;
+            bubble.textContent = text;
+            container.appendChild(bubble);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        /* --- PWA: Manifest & Service Worker via JS Blob --- */
+        let deferredPrompt;
+
+        function initPWA() {
+            // 1. Generate Manifest
+            const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192"><rect width="192" height="192" fill="#1d1d1f"/><text x="96" y="105" font-family="sans-serif" font-size="80" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">🫟</text></svg>`;
+            const iconUrl = 'data:image/svg+xml;base64,' + btoa(iconSvg);
+
+            const manifest = {
+                name: "AnshuRajhans \ud83e\udedf",
+                short_name: "AnshuRajhans",
+                start_url: ".",
+                display: "standalone",
+                background_color: "#ffffff",
+                theme_color: "#ffffff",
+                icons: [
+                    { src: iconUrl, sizes: "192x192", type: "image/svg+xml" },
+                    { src: iconUrl, sizes: "512x512", type: "image/svg+xml" }
+                ]
+            };
+            
+            const manifestBlob = new Blob([JSON.stringify(manifest)], {type: 'application/json'});
+            document.getElementById('manifest-link').href = URL.createObjectURL(manifestBlob);
+
+            // 2. Generate Service Worker
+            const swCode = `
+                const CACHE_NAME = 'anshu-pwa-v1';
+                self.addEventListener('install', e => {
+                    self.skipWaiting();
+                });
+                self.addEventListener('activate', e => {
+                    e.waitUntil(clients.claim());
+                });
+                self.addEventListener('fetch', e => {
+                    e.respondWith(
+                        caches.match(e.request).then(response => {
+                            return response || fetch(e.request).then(fetchRes => {
+                                return caches.open(CACHE_NAME).then(cache => {
+                                    if(e.request.method === 'GET' && e.request.url.startsWith('http')) {
+                                        cache.put(e.request, fetchRes.clone());
+                                    }
+                                    return fetchRes;
+                                });
+                            });
+                        }).catch(() => {
+                            // Offline fallback logic here if needed
+                            return new Response("Offline Mode active.");
+                        })
+                    );
+                });
+            `;
+            const swBlob = new Blob([swCode], {type: 'application/javascript'});
+            
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(err => console.log('SW registration failed:', err));
+            }
+
+            // 3. Install Prompt Logic
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+            });
+
+            // 4. Offline / Online Event Listeners
+            window.addEventListener('offline', showOfflineToast);
+            window.addEventListener('online', () => {
+                iziToast.success({title: 'Online', message: 'Connection restored.', position: 'bottomCenter'});
+            });
+        }
+
+        function showOfflineToast() {
+            iziToast.warning({
+                title: 'Offline',
+                message: 'App is running in offline mode.',
+                position: 'bottomCenter',
+                timeout: 5000
+            });
+        }
+
+        function promptInstall() {
+            if (deferredPrompt) {
+                Swal.fire({
+                    title: 'Install AnshuRajhans App?',
+                    text: 'Install this application on your home screen for a better full-screen experience.',
+                    icon: 'info',
+                    showCancelButton: true,
+                    confirmButtonText: 'Install',
+                    confirmButtonColor: '#1d1d1f',
+                    cancelButtonColor: '#86868b'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        deferredPrompt.prompt();
+                        deferredPrompt.userChoice.then((choiceResult) => {
+                            if (choiceResult.outcome === 'accepted') {
+                                toast('App installed successfully');
+                            }
+                            deferredPrompt = null;
+                        });
+                    }
+                });
+            } else {
+                Swal.fire('Unavailable', 'App is already installed or your browser does not support it.', 'info');
+            }
+        }
+
+    </script>
+</body>
+</html>
